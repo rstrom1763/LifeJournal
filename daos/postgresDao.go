@@ -116,6 +116,21 @@ CREATE TABLE IF NOT EXISTS people (
     notes TEXT,
     PRIMARY KEY (id)
 );
+CREATE TABLE IF NOT EXISTS addresses (
+    id SERIAL PRIMARY KEY,
+    address_line_1 VARCHAR(255) NOT NULL,
+    address_line_2 VARCHAR(255),
+    city VARCHAR(255),
+    state VARCHAR(255),
+    postal_code VARCHAR(20),
+    country VARCHAR(255)
+);
+CREATE TABLE IF NOT EXISTS people_addresses (
+    person_id INT NOT NULL REFERENCES people(id) ON DELETE CASCADE,
+    address_id INT NOT NULL REFERENCES addresses(id) ON DELETE CASCADE,
+    PRIMARY KEY (person_id, address_id)
+);
+CREATE INDEX IF NOT EXISTS idx_people_addresses_address_id ON people_addresses (address_id);
 CREATE TABLE IF NOT EXISTS random_memories (
     id INT,
     date DATE,

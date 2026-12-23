@@ -1,3 +1,5 @@
+PRAGMA foreign_keys = ON;
+
 CREATE TABLE video_games (
     id INT,
     title VARCHAR(255),
@@ -95,13 +97,28 @@ CREATE TABLE people (
     notes TEXT,
     PRIMARY KEY (id)
 );
+CREATE TABLE addresses (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    address_line_1 VARCHAR(255) NOT NULL,
+    address_line_2 VARCHAR(255),
+    city VARCHAR(255),
+    state VARCHAR(255),
+    postal_code VARCHAR(20),
+    country VARCHAR(255)
+);
+CREATE TABLE people_addresses (
+    person_id INT NOT NULL REFERENCES people(id) ON DELETE CASCADE,
+    address_id INT NOT NULL REFERENCES addresses(id) ON DELETE CASCADE,
+    PRIMARY KEY (person_id, address_id)
+);
+CREATE INDEX idx_people_addresses_address_id ON people_addresses (address_id);
 CREATE TABLE random_memories (
     id INT,
     date DATE,
     notes TEXT,
     involved_people TEXT,
     PRIMARY KEY (id)
-)
+);
 CREATE TABLE journal_entries (
 
 id INTEGER PRIMARY KEY AUTOINCREMENT,
