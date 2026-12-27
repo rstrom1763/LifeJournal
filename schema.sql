@@ -104,7 +104,8 @@ CREATE TABLE addresses (
     city VARCHAR(255),
     state VARCHAR(255),
     postal_code VARCHAR(20),
-    country VARCHAR(255)
+    country VARCHAR(255),
+    description TEXT
 );
 CREATE TABLE people_addresses (
     person_id INT NOT NULL REFERENCES people(id) ON DELETE CASCADE,
